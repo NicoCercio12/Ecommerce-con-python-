@@ -1,14 +1,134 @@
+# Archivos compilados y cachés de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Bases de datos generadas
+*.db
+*.sqlite
+*.sqlite3
+app.db
+db.sqlite3
+
+# Archivos de log
+*.log
+logs/
+logs-*
+
+# Dependencias
+# Si usas requirements.txt, ignora pipenv/conda
+pipenv/
+Pipfile.lock
+conda/
+environment.yml
+
+# IDEs y Editores
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
 # Visual Studio
 .vs/
-bin/
-obj/
-
-# Archivos de usuario
-*.user
 *.suo
+*.user
+*.userosscache
+*.sln.docstates
 
-# Base de datos
-*.db
+# JetBrains / IntelliJ
+.idea/
+*.iml
 
-# Logs
-*.log
+# Archivos del sistema operativo
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Icon?
+redirect
+
+# Linux
+*~
+
+# Archivos temporales
+*.tmp
+*.bak
+*.swp
+*~.nib
+local/
+
+# Coverage
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath
+*.sage.*
+
+# Tu proyecto específico
+../../../
+../../
+../
+*/Python Pagina/
+*/Ecommerce*/
+*.mp4
+*.exe
+AppData/
+Documents/
+Downloads/
+Music/
+Videos/
+OneDrive/
