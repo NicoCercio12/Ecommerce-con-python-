@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Tareas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="icon">✔</div>
+            <h1>Mis Tareas</h1>
+        </header>
+
+        <div class="input-box">
+            <input type="text" id="titulo" placeholder="+ Nueva tarea">
+            <textarea id="descripcion" placeholder="Descripción..."></textarea>
+            <button onclick="crearTarea()">Agregar</button>
+        </div>
+
+        <div id="lista" class="lista"></div>
+
+    </div>
+
+    <script>
+        const API = "/api/Tarea";
+
+        async function cargarTareas() {
+            const res = await fetch(`${API}/Lista`);
+            const tareas = await res.json();
+
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            if (tareas.length === 0) {
+                lista.innerHTML = `
+                <div class="empty">
+                    <div class="empty-icon">📄</div>
+                    <h3>Sin tareas pendientes</h3>
+                    <p>Agregá tu primera tarea para comenzar</p>
+                </div>
+            `;
+                return;
+            }
+
+            tareas.forEach(t => {
+                lista.innerHTML += `
+                <div class="tarea ${t.completada ? 'done' : ''}">
+                    <div class="contenido">
+                        <h3>${t.titulo}</h3>
+                        <p>${t.descripcion}</p>
+                    </div>
+                    <div class="acciones">
+                        <button onclick='toggle(${t.id}, ${JSON.stringify(t.titulo)}, ${JSON.stringify(t.descripcion)}, ${t.completada})'>✔</button>
+                        <button onclick="eliminar(${t.id})">🗑</button>
+                    </div>
+                </div>
+            `;
+            });
+        }
+
+        async function crearTarea() {
+            const titulo = document.getElementById("titulo").value;
+            const descripcion = document.getElementById("descripcion").value;
+
+            await fetch(API, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ titulo, descripcion, completada: false })
+            });
+
+            cargarTareas();
+        }
+
+        async function eliminar(id) {
+            await fetch(`${API}/${id}`, { method: "DELETE" });
+            cargarTareas();
+        }
+
+        async function toggle(id, titulo, descripcion, completada) {
+            await fetch(`${API}/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    titulo: titulo,
+                    descripcion: descripcion,
+                    completada: !completada
+                })
+            });
+
+            cargarTareas();
+        }
+
+        cargarTareas();
+    </script>
+
+</body>
+</html>
